@@ -2,6 +2,9 @@
 
 import os
 from dotenv import load_dotenv
+from prompts import system_prompt
+from call_function import available_functions
+import json
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -28,7 +31,8 @@ client = OpenAI(
 )
 
 messages = [
-    {"role": "user", "content": args.user_prompt},
+     {"role": "system", "content": system_prompt},
+     {"role": "user", "content": args.user_prompt},
 ]
 
 
@@ -36,6 +40,8 @@ messages = [
 response = client.chat.completions.create(
     model="openrouter/free",
     messages=messages,
+    tools=available_functions,
+    temperature=0,
 )
 
 ### Writing out the token number ###
@@ -47,7 +53,16 @@ if args.verbose is True:
      else:
         raise RuntimeError("Elkúúúúrtad a tokenszámjelzőt!!! Valszeg nincs meg az usage(None)")
 
-print(response.choices[0].message.content)
+message = response.choices[0].message
+
+if message.tool_calls:
+     print("messeage változó vizsgálva")
+     for tool_call in message.tool_calls:
+          function_args = json.loads(tool_call.function.arguments or {})
+          print (f"Calling function: {tool_call.function.name}({function_args})")
+else:
+     print(message.content)
+          
 
 
 

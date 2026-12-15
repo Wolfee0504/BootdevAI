@@ -52,6 +52,36 @@ def run_python_file(
 
 
 
+### JSON for the LLM ###
+
+
+schema_run_python_file={
+    "type" : "function",
+    "function" : {
+        "name": "run_python_file",
+        "description" : "Execute Python files with optional arguments",
+        "parameters":{
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to start th python file, relative to the working directory (default is the working directory itself)",
+                },
+                "args" : {
+                    "type" : "array",
+                    "items": {
+                        "type":"string",
+                        "description": "Optional argument for the file running",
+                    },
+                },
+            },
+            "required": ["file_path"],
+        },
+        
+    },
+}
+
+
     
 
 

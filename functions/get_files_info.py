@@ -33,8 +33,24 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         return str(e)
 
 
+### JSON for the LLM ###
 
-        
+schema_get_files_info = {
+    "type": "function",
+    "function": {
+        "name": "get_files_info",
+        "description": "List files and directories",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+            },
+        },
+    },
+}
 
 
         

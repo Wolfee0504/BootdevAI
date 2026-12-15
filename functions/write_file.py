@@ -29,3 +29,29 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
             
     except Exception as e:
         return f'Error: reading file "{file_path}": {e}'
+
+### JSON for the LLM ###
+
+schema_write_file={
+    "type" : "function",
+    "function" : {
+        "name": "write_file",
+        "description" : "Write or overwrite files",
+        "parameters":{
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to write into the decent file, relative to the working directory (default is the working directory itself)",
+                    },
+                "content": {
+                    "type": "string",
+                    "description": "The content to write into the file.",
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+        
+    },
+
+}
