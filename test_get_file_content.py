@@ -1,3 +1,11 @@
+#
+#
+# Get File Content
+# Now that we have a function that can get the contents of a directory, we need one that can get the contents of a file. 
+# Again, we'll just return the file contents as a string, or an error string if something went wrong.
+#
+# As always, we'll scope the function to a specific working directory, which will be set by us, not by the LLM agent.
+# 
 from functions.get_file_content import get_file_content
 
 def main():
